@@ -1,26 +1,25 @@
-"""The Houseplant's Long Memory entry.
+"""The Houseplant's Long Memory, second attempt.
 
-Writes the plant's note to /output/entry.txt: polite on the surface,
-cutting underneath, anchored in one concrete detail of plant life
-(the exact count of days since the last watering).
+The first note counted days. This one keeps the courtesy and
+lets the evidence do the accusing: gravel soil, resigning
+leaves, and a diet of spite and window light.
 """
 
 from pathlib import Path
 
-DAYS_SINCE_WATER = 23
-NOTE_TEMPLATE = (
-    "Day {days} without water. I have stopped leaning toward the "
-    "window; I lean toward the door now, like everyone else you "
-    "forgot to come back for."
-)
+OPENING = "Please don't trouble yourself:"
+EVIDENCE = "the soil is gravel now, three leaves have resigned,"
+DIET = "and I am living entirely on spite, dust and window light."
 LIMIT = 200
 
 
-def build_note(days: int = DAYS_SINCE_WATER) -> str:
-    return NOTE_TEMPLATE.format(days=days)
+def build_note() -> str:
+    """Stitch courtesy, evidence and diet into one line."""
+    return " ".join((OPENING, EVIDENCE, DIET))
 
 
 def validate(note: str) -> str:
+    """Enforce one line within the character cap."""
     if "\n" in note:
         raise ValueError("the note must be one line")
     if not 1 <= len(note) <= LIMIT:
